@@ -156,9 +156,7 @@ Itinerary  { restaurant, event, dinnerTime, notes }   // Phase 2
 
 ## 6. Immediate next steps
 
-1. Pick a name and create the app repo
-2. Register the three API keys (Ticketmaster, Google Cloud/Places, Spotify) — each takes ~10 minutes
-3. Scaffold the Next.js app and deploy the empty shell to Vercel
-4. Build Phase 1 in this order: geocoding → event search → event list UI → map → restaurant lookup → caching
-
-Once you're ready, the scaffold + Phase 1 build is something Claude Code can implement with you step by step.
+1. ~~Pick a name and create the app repo~~ → **Done**: the app lives in [`gig-and-grub/`](gig-and-grub/) (move it to its own repo before deploying — this repo is your GitHub profile README)
+2. Register the three API keys (Ticketmaster, Google Cloud/Places, Spotify) — each takes ~10 minutes; see `gig-and-grub/.env.example`. **This is the only step left that needs you.**
+3. ~~Scaffold the Next.js app~~ → **Done**; deploy to Vercel once it's in its own repo
+4. ~~Build Phase 1: geocoding → event search → event list UI → map → restaurant lookup → caching~~ → **Done** — and it runs with zero API keys (free keyless services + clearly-labelled demo event data) so you can try it immediately with `cd gig-and-grub && npm install && npm run dev`
