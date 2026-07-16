@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Traders Union Predicts Prices — A Kid-Friendly Guide</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:           #f9f9f7;
+    --surface-1:      #fcfcfb;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --grid:           #e1e0d9;
+    --baseline:       #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #2a78d6;
+    --band:           #b7d3f6;
+    --good:           #0ca30c;
+    --good-text:      #006300;
+    --critical:       #d03b3b;
+    --zone-sbear:     #d03b3b;
+    --zone-bear:      #c98500;
+    --zone-neutral:   #c3c2b7;
+    --zone-bull:      #1baf7a;
+    --zone-sbull:     #008300;
+    --wash:           rgba(11,11,11,0.045);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:           #0d0d0d;
+      --surface-1:      #1a1a19;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --grid:           #2c2c2a;
+      --baseline:       #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #3987e5;
+      --band:           #184f95;
+      --good:           #0ca30c;
+      --good-text:      #0ca30c;
+      --critical:       #d03b3b;
+      --zone-neutral:   #55544f;
+      --wash:           rgba(255,255,255,0.06);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:           #0d0d0d;
+    --surface-1:      #1a1a19;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --grid:           #2c2c2a;
+    --baseline:       #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #3987e5;
+    --band:           #184f95;
+    --good:           #0ca30c;
+    --good-text:      #0ca30c;
+    --critical:       #d03b3b;
+    --zone-neutral:   #55544f;
+    --wash:           rgba(255,255,255,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    padding: 24px 16px 64px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  header.hero { text-align: center; padding: 24px 8px 8px; }
+  header.hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; }
+  header.hero p.sub {
+    color: var(--text-secondary);
+    max-width: 640px; margin: 12px auto 0; font-size: 1.05rem;
+  }
+
+  section { margin-top: 40px; }
+  .step-tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 4px;
+  }
+  section > h2 { font-size: 1.35rem; margin-bottom: 4px; }
+  section > p.lede { color: var(--text-secondary); max-width: 720px; margin-bottom: 16px; }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .grid { display: grid; gap: 14px; }
+  .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+  .stat-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 14px; }
+  .stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .stat .n { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+  .stat .l { color: var(--text-secondary); font-size: 0.9rem; margin-top: 2px; }
+
+  .src-card h3 { font-size: 1.02rem; margin-bottom: 2px; }
+  .src-card .what { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px; }
+  .src-card ul { list-style: none; }
+  .src-card li {
+    padding: 6px 10px; margin-top: 6px; border-radius: 8px;
+    background: var(--wash); font-size: 0.92rem;
+  }
+  .src-card li span.note { color: var(--text-muted); font-size: 0.82rem; display: block; }
+
+  /* Gauge + signal panel */
+  .lab { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .lab { grid-template-columns: 5fr 7fr; } }
+  .gauge-box { text-align: center; }
+  .gauge-box svg { max-width: 100%; height: auto; }
+  #gauge-reading { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+  #gauge-counts { color: var(--text-secondary); font-size: 0.9rem; margin-top: 2px; }
+  .try-hint {
+    margin-top: 12px; font-size: 0.88rem; color: var(--text-secondary);
+    background: var(--wash); border-radius: 8px; padding: 8px 10px;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: inherit; font-size: 0.82rem; cursor: pointer;
+    border-radius: 999px; padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-1); color: var(--text-primary);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.08s ease;
+  }
+  .chip:hover { transform: scale(1.04); }
+  .chip .st { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.03em; }
+  .chip[data-state="buy"]  { border-color: var(--good); }
+  .chip[data-state="buy"] .st  { color: var(--good-text); }
+  .chip[data-state="sell"] { border-color: var(--critical); }
+  .chip[data-state="sell"] .st { color: var(--critical); }
+  .chip[data-state="wait"] { border-style: dashed; }
+  .chip[data-state="wait"] .st { color: var(--text-muted); }
+  .panel-legend { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 10px; }
+  .panel-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-size: 0.85rem; cursor: pointer;
+    border: 1px solid var(--border); background: var(--wash);
+    color: var(--text-primary); border-radius: 8px; padding: 6px 12px;
+  }
+  .btn:hover { background: var(--grid); }
+
+  /* Timeframes */
+  .tf-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  .tf {
+    flex: 1 1 100px; text-align: center; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-1); padding: 10px 6px;
+  }
+  .tf .t { font-weight: 700; }
+  .tf .d { color: var(--text-muted); font-size: 0.78rem; }
+
+  /* Forecast chart */
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chart-head h3 { font-size: 1.02rem; }
+  .badge {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--text-secondary); border: 1px solid var(--border);
+    border-radius: 999px; padding: 2px 10px; background: var(--wash);
+  }
+  .chart-wrap { position: relative; }
+  .chart-wrap svg { width: 100%; height: auto; display: block; }
+  #tooltip {
+    position: absolute; pointer-events: none; display: none;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 0.8rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12); min-width: 130px; z-index: 2;
+  }
+  #tooltip .tt-m { font-weight: 700; margin-bottom: 2px; }
+  #tooltip .tt-r { display: flex; justify-content: space-between; gap: 12px; color: var(--text-secondary); }
+  #tooltip .tt-r b { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .chart-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 0.85rem; color: var(--text-secondary); }
+  .chart-legend .k { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  details.table-view { margin-top: 12px; }
+  details.table-view summary { cursor: pointer; color: var(--text-secondary); font-size: 0.88rem; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; width: 100%; max-width: 480px; }
+  th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; }
+
+  .scenario-cards .card h3 { font-size: 1rem; margin-bottom: 4px; }
+  .scenario-cards .card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+  .refresh-cards .card .big { font-size: 1.5rem; font-weight: 700; }
+  .refresh-cards .card p { color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px; }
+
+  .math-cards .card h3 { font-size: 0.98rem; margin-bottom: 4px; }
+  .math-cards .card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+  .warning {
+    border: 1px solid var(--critical); border-radius: 14px;
+    padding: 20px; background: var(--surface-1);
+  }
+  .warning h2 { font-size: 1.2rem; margin-bottom: 8px; }
+  .warning p { color: var(--text-secondary); max-width: 760px; }
+  .warning p + p { margin-top: 8px; }
+
+  footer { margin-top: 48px; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+  footer p + p { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🔮 How Traders Union Predicts Prices</h1>
+    <p class="sub">A kid-friendly tour of how one website tries to guess where prices of stocks
+    and crypto might go — where its facts come from, how its "mood meter" works, and why
+    <strong>no one</strong> can truly see the future.</p>
+  </header>
+
+  <!-- STEP 1: DATA SOURCES -->
+  <section>
+    <span class="step-tag">Step 1 · Gather the facts</span>
+    <h2>📦 Where does the information come from?</h2>
+    <p class="lede">Before you can make a good guess, you need good facts. Just like checking
+    three different thermometers before deciding what to wear, Traders Union checks
+    <strong>9 different data companies</strong> so no single one can fool them.</p>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n">9</div><div class="l">data sources in total</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">all-purpose market data providers</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">crypto exchanges (live prices)</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">crypto encyclopedia (CoinMarketCap)</div></div>
+    </div>
+
+    <div class="grid cols-3">
+      <div class="card src-card">
+        <h3>🗂️ The Librarians</h3>
+        <p class="what">Multi-asset data providers — they keep records on almost everything:
+        stocks, forex, indices, commodities, and crypto.</p>
+        <ul>
+          <li>Twelve Data <span class="note">live &amp; past prices for many markets</span></li>
+          <li>Financial Modeling Prep <span class="note">company report cards: earnings, debts, value</span></li>
+          <li>Polygon.io <span class="note">pro-grade data, the kind big banks use</span></li>
+        </ul>
+      </div>
+      <div class="card src-card">
+        <h3>🏪 The Marketplaces</h3>
+        <p class="what">Crypto exchanges — actual stores where people buy and sell crypto,
+        so their price tags are the freshest.</p>
+        <ul>
+          <li>Binance</li>
+          <li>MEXC</li>
+          <li>Bybit</li>
+          <li>OKX</li>
+          <li>Gate.io</li>
+        </ul>
+      </div>
+      <div class="card src-card">
+        <h3>📚 The Encyclopedia</h3>
+        <p class="what">A crypto data platform that knows the deep details about every coin.</p>
+        <ul>
+          <li>CoinMarketCap <span class="note">trading volume, how many coins exist,
+          which stores sell them, price history, and blockchain stats</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: MOOD METER + 21 HELPERS -->
+  <section>
+    <span class="step-tag">Step 2 · Take the market's temperature</span>
+    <h2>🌡️ The Mood Meter &amp; the 21 Helpers</h2>
+    <p class="lede">Traders Union asks <strong>21 little math helpers</strong> (called
+    "technical indicators") one question: <em>"Do you think the price will go up or down?"</em>
+    Each helper votes 📈 UP, 📉 DOWN, or ⏸ WAIT (not sure). All the votes are added up into one
+    big mood reading on a speedometer. <strong>WAIT votes are simply left out</strong> — only
+    helpers with an opinion get counted. Try it yourself below!</p>
+
+    <div class="lab">
+      <div class="card gauge-box">
+        <svg id="gauge" viewBox="-58 0 476 230" role="img" aria-label="Market mood gauge"></svg>
+        <div id="gauge-reading">Neutral</div>
+        <div id="gauge-counts"></div>
+        <div class="try-hint">👆 This is a demo you can play with — <strong>click any helper
+        on the right</strong> to change its vote and watch the needle move. It is not a real
+        market reading.</div>
+      </div>
+      <div class="card">
+        <p class="panel-legend">The 21 helpers. Click a chip to cycle its vote:
+        <strong style="color:var(--good-text)">📈 UP</strong> →
+        <strong style="color:var(--text-muted)">⏸ WAIT</strong> →
+        <strong style="color:var(--critical)">📉 DOWN</strong>.
+        Dashed chips are WAIT votes and don't count.</p>
+        <div class="chips" id="chips"></div>
+        <div class="panel-actions">
+          <button class="btn" id="btn-happy">😊 Make them hopeful</button>
+          <button class="btn" id="btn-grumpy">😟 Make them worried</button>
+          <button class="btn" id="btn-shuffle">🎲 Random votes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: TIMEFRAMES -->
+  <section>
+    <span class="step-tag">Step 3 · Pick your zoom level</span>
+    <h2>🔭 Seven zoom levels of time</h2>
+    <p class="lede">The helpers can look at the market through binoculars (tiny 5-minute
+    slices) or through a telescope (whole weeks). Zoomed in = jumpy and fast to react.
+    Zoomed out = calm and slow, but it sees the big picture. Traders Union runs its checks
+    on all seven:</p>
+    <div class="tf-row">
+      <div class="tf"><div class="t">5 min</div><div class="d">🔬 super zoomed-in</div></div>
+      <div class="tf"><div class="t">15 min</div><div class="d">very short</div></div>
+      <div class="tf"><div class="t">30 min</div><div class="d">short</div></div>
+      <div class="tf"><div class="t">1 hour</div><div class="d">medium</div></div>
+      <div class="tf"><div class="t">4 hours</div><div class="d">longer</div></div>
+      <div class="tf"><div class="t">1 day</div><div class="d">big picture</div></div>
+      <div class="tf"><div class="t">1 week</div><div class="d">🔭 telescope view</div></div>
+    </div>
+  </section>
+
+  <!-- STEP 4: FORECAST SCENARIOS -->
+  <section>
+    <span class="step-tag">Step 4 · Make three guesses, not one</span>
+    <h2>🎯 The crystal ball gives a <em>range</em>, not a promise</h2>
+    <p class="lede">For every forecast, the computer works out <strong>three numbers</strong>:
+    the lowest the price might go, the highest it might go, and the middle "most typical" path.
+    Think of a weather app saying "high of 25°, low of 14°" — it gives you a range because
+    exact predictions are impossible. Hover over the chart to explore.</p>
+
+    <div class="card">
+      <div class="chart-head">
+        <h3>One year of forecasts for an imaginary stock ("Lemonade Inc.")</h3>
+        <span class="badge">EXAMPLE DATA — NOT REAL</span>
+      </div>
+      <div class="chart-wrap" id="chart-wrap">
+        <svg id="forecast-chart" viewBox="0 0 900 380" role="img"
+             aria-label="Example forecast chart with minimum, average and maximum price scenarios"></svg>
+        <div id="tooltip"></div>
+      </div>
+      <div class="chart-legend">
+        <span class="k"><span class="swatch" style="background:var(--series-1)"></span> Average price (the middle guess)</span>
+        <span class="k"><span class="swatch" style="background:var(--band); opacity:0.7"></span> Between Minimum and Maximum price</span>
+      </div>
+      <details class="table-view">
+        <summary>See the same numbers as a table</summary>
+        <table id="data-table">
+          <thead><tr><th>Month</th><th>Minimum $</th><th>Average $</th><th>Maximum $</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </div>
+
+    <div class="grid cols-3 scenario-cards" style="margin-top:14px">
+      <div class="card"><h3>📉 Minimum Price</h3><p>The <strong>lowest</strong> price the math
+      thinks is likely during the period. On daily forecasts it's called the "Daily Low."</p></div>
+      <div class="card"><h3>📊 Average Price</h3><p>The middle-of-the-road, most typical path.
+      On daily forecasts it's just called "Average."</p></div>
+      <div class="card"><h3>📈 Maximum Price</h3><p>The <strong>highest</strong> price the math
+      thinks is likely. On daily forecasts it's called the "Daily High."</p></div>
+    </div>
+
+    <div class="grid cols-3" style="margin-top:14px">
+      <div class="card"><h3 style="font-size:1rem">⏱️ Short-term</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem">1 week to 1 month ahead</p></div>
+      <div class="card"><h3 style="font-size:1rem">📅 Medium-term</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem">Up to 1 year ahead</p></div>
+      <div class="card"><h3 style="font-size:1rem">🗓️ Long-term</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem">Up to 15 years ahead
+        (the further out, the fuzzier the guess!)</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 5: REFRESH -->
+  <section>
+    <span class="step-tag">Step 5 · Keep re-checking</span>
+    <h2>🔄 How often does the robot change its mind?</h2>
+    <p class="lede">Markets move all day, so old guesses go stale fast. The models re-think
+    on a schedule:</p>
+    <div class="grid cols-3 refresh-cards">
+      <div class="card"><div class="big">Every 60 min</div>
+        <p>Short-term forecasts refresh about once an hour — like checking the sky every hour
+        before recess.</p></div>
+      <div class="card"><div class="big">Every day</div>
+        <p>Long-term forecasts are recalculated daily.</p></div>
+      <div class="card"><div class="big">Big news = redo now</div>
+        <p>If something huge happens in the world, models are recalculated right away instead
+        of waiting.</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 6: THE MATH & SAFETY CHECKS -->
+  <section>
+    <span class="step-tag">Step 6 · Check your own homework</span>
+    <h2>🧮 Fancy math, human eyes, and practice tests</h2>
+    <div class="grid cols-2 math-cards">
+      <div class="card"><h3>🤖 Statistics engine</h3>
+        <p>Computers hunt for patterns in old prices using statistical models — correlation,
+        trend strength, and other math tools — to find the most likely paths forward.</p></div>
+      <div class="card"><h3>🧑‍🔬 Human analysts</h3>
+        <p>When the market does something weird, real people can step in and adjust the
+        model's settings. They also mix in opinions surveyed from independent experts.</p></div>
+      <div class="card"><h3>⚖️ Risk report cards</h3>
+        <p>Tools like the Sharpe ratio and alpha/beta scores ask: "Was the reward worth the
+        bumpy ride?" — like grading a rollercoaster on thrill <em>versus</em> scariness.</p></div>
+      <div class="card"><h3>📝 Backtesting (practice tests)</h3>
+        <p>The models take "practice tests" on old data: pretend it's last year, make a guess,
+        then check the real answer. If a model keeps getting it wrong, it gets retrained.</p></div>
+      <div class="card"><h3>🏢 Company report cards</h3>
+        <p>For stocks, forecasts also look at fundamentals: earnings, revenue growth, and
+        debts — plus big-world stuff like interest rates and inflation.</p></div>
+      <div class="card"><h3>🕐 About the charts you see</h3>
+        <p>Chart candles show each bar's closing price. The "live" price shown next to a
+        chart can lag a few seconds behind reality.</p></div>
+    </div>
+  </section>
+
+  <!-- THE BIG WARNING -->
+  <section>
+    <div class="warning">
+      <h2>⚠️ The most important part: nobody can see the future</h2>
+      <p>Even with 9 data sources, 21 helpers, and lots of math, <strong>no forecast is ever
+      guaranteed</strong>. Markets get pushed around by surprises — world events, economics,
+      and plain old human emotions — that no computer can predict.</p>
+      <p>A forecast is like a weather report: helpful for planning, but sometimes it rains on
+      a "sunny" day. Traders Union itself says its forecasts are only hints
+      ("indicative"), should <strong>never</strong> be the only reason to buy or sell anything,
+      and that it takes no responsibility for losses. Grown-ups should always do their own
+      research too. 🌦️</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>An educational explainer of the publicly described Traders Union data &amp; forecasting
+    methodology. All charts use made-up example data.</p>
+    <p>Not financial advice. Not affiliated with Traders Union.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var css = getComputedStyle(document.documentElement);
+  function v(name) { return css.getPropertyValue(name).trim(); }
+
+  /* ---------- The 21 helpers (signal panel) ---------- */
+  // 13 named indicators + 8 moving-average variants = 21, matching the published set.
+  var INDICATORS = [
+    { name: "RSI (14)",            tip: "Is the price tired from running too fast?" },
+    { name: "MACD (12,26)",        tip: "Are the fast and slow trends crossing?" },
+    { name: "CCI (20)",            tip: "Is the price far from its usual spot?" },
+    { name: "Awesome Osc. (5,34)", tip: "Is momentum speeding up or slowing down?" },
+    { name: "ADX (14)",            tip: "How strong is the current trend?" },
+    { name: "Williams %R (14)",    tip: "Is the price near its recent top or bottom?" },
+    { name: "Ultimate Osc.",       tip: "Momentum across 3 time windows at once." },
+    { name: "Stochastic RSI (14)", tip: "A zoomed-in tiredness detector." },
+    { name: "Bull Bear Power (13)",tip: "Who is stronger right now, buyers or sellers?" },
+    { name: "Hull MA (5,9)",       tip: "A smooth, quick-turning trend line." },
+    { name: "Ichimoku (52)",       tip: "A cloud that shows support and resistance." },
+    { name: "PPO (12,26,9)",       tip: "MACD's cousin, measured in percent." },
+    { name: "Momentum (20)",       tip: "How fast has price moved lately?" },
+    { name: "SMA (10)",            tip: "Simple average of the last 10 bars." },
+    { name: "SMA (20)",            tip: "Simple average of the last 20 bars." },
+    { name: "SMA (50)",            tip: "Simple average of the last 50 bars." },
+    { name: "SMA (100)",           tip: "Simple average of the last 100 bars." },
+    { name: "SMA (200)",           tip: "Simple average of the last 200 bars." },
+    { name: "EMA (10)",            tip: "Average that cares more about recent prices." },
+    { name: "EMA (20)",            tip: "Average that cares more about recent prices." },
+    { name: "EMA (50)",            tip: "Average that cares more about recent prices." }
+  ];
+  var STATES = ["buy", "wait", "sell"];
+  var STATE_LABEL = { buy: "📈 UP", wait: "⏸ WAIT", sell: "📉 DOWN" };
+
+  // Start with a mildly bullish mix so the demo isn't flat.
+  var startStates = ["buy","buy","wait","buy","buy","sell","wait","buy","buy","buy",
+                     "wait","sell","buy","buy","buy","wait","buy","sell","buy","buy","wait"];
+  var states = startStates.slice();
+
+  var chipsEl = document.getElementById("chips");
+  INDICATORS.forEach(function (ind, i) {
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.title = ind.tip;
+    b.innerHTML = '<span class="nm"></span> <span class="st"></span>';
+    b.querySelector(".nm").textContent = ind.name;
+    b.addEventListener("click", function () {
+      states[i] = STATES[(STATES.indexOf(states[i]) + 1) % 3];
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  document.getElementById("btn-happy").addEventListener("click", function () {
+    states = states.map(function () { return Math.random() < 0.8 ? "buy" : "wait"; });
+    render();
+  });
+  document.getElementById("btn-grumpy").addEventListener("click", function () {
+    states = states.map(function () { return Math.random() < 0.8 ? "sell" : "wait"; });
+    render();
+  });
+  document.getElementById("btn-shuffle").addEventListener("click", function () {
+    states = states.map(function () { return STATES[Math.floor(Math.random() * 3)]; });
+    render();
+  });
+
+  /* ---------- Gauge ---------- */
+  var ZONES = [
+    { label: "Strong Bearish", varName: "--zone-sbear" },
+    { label: "Bearish",        varName: "--zone-bear" },
+    { label: "Neutral",        varName: "--zone-neutral" },
+    { label: "Bullish",        varName: "--zone-bull" },
+    { label: "Strong Bullish", varName: "--zone-sbull" }
+  ];
+  var GNS = "http://www.w3.org/2000/svg";
+  var gauge = document.getElementById("gauge");
+  var CX = 180, CY = 195, R_OUT = 150, R_IN = 112;
+
+  function polar(r, angDeg) {
+    var a = (angDeg - 180) * Math.PI / 180;
+    return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+  }
+  function zonePath(a0, a1) {
+    var p0 = polar(R_OUT, a0), p1 = polar(R_OUT, a1),
+        p2 = polar(R_IN, a1), p3 = polar(R_IN, a0);
+    return "M" + p0.join(",") + " A" + R_OUT + "," + R_OUT + " 0 0 1 " + p1.join(",") +
+           " L" + p2.join(",") + " A" + R_IN + "," + R_IN + " 0 0 0 " + p3.join(",") + " Z";
+  }
+
+  var needle;
+  function buildGauge() {
+    gauge.innerHTML = "";
+    var seg = 180 / 5, gapDeg = 1.2;
+    ZONES.forEach(function (z, i) {
+      var a0 = i * seg + (i ? gapDeg / 2 : 0);
+      var a1 = (i + 1) * seg - (i < 4 ? gapDeg / 2 : 0);
+      var path = document.createElementNS(GNS, "path");
+      path.setAttribute("d", zonePath(a0, a1));
+      path.setAttribute("fill", v(z.varName));
+      gauge.appendChild(path);
+      // Zone label (visible text so color never carries meaning alone)
+      var mid = (a0 + a1) / 2, lp = polar(R_OUT + 14, mid);
+      var t = document.createElementNS(GNS, "text");
+      t.setAttribute("x", lp[0]); t.setAttribute("y", lp[1]);
+      t.setAttribute("text-anchor", mid < 60 ? "end" : mid > 120 ? "start" : "middle");
+      t.setAttribute("font-size", "11");
+      t.setAttribute("fill", v("--text-secondary"));
+      var words = z.label.split(" ");
+      if (words.length === 2 && (mid < 60 || mid > 120)) {
+        var ts1 = document.createElementNS(GNS, "tspan");
+        ts1.setAttribute("x", lp[0]); ts1.setAttribute("dy", "-0.35em"); ts1.textContent = words[0];
+        var ts2 = document.createElementNS(GNS, "tspan");
+        ts2.setAttribute("x", lp[0]); ts2.setAttribute("dy", "1.1em"); ts2.textContent = words[1];
+        t.appendChild(ts1); t.appendChild(ts2);
+      } else { t.textContent = z.label; }
+      gauge.appendChild(t);
+    });
+    needle = document.createElementNS(GNS, "g");
+    var line = document.createElementNS(GNS, "path");
+    line.setAttribute("d", "M" + (CX - 6) + "," + CY + " L" + CX + "," + (CY - R_IN + 8) +
+                           " L" + (CX + 6) + "," + CY + " Z");
+    line.setAttribute("fill", v("--text-primary"));
+    var hub = document.createElementNS(GNS, "circle");
+    hub.setAttribute("cx", CX); hub.setAttribute("cy", CY); hub.setAttribute("r", "10");
+    hub.setAttribute("fill", v("--text-primary"));
+    needle.appendChild(line); needle.appendChild(hub);
+    needle.style.transition = "transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1)";
+    needle.style.transformOrigin = CX + "px " + CY + "px";
+    gauge.appendChild(needle);
+  }
+
+  function render() {
+    var chips = chipsEl.children, buys = 0, sells = 0, waits = 0;
+    for (var i = 0; i < states.length; i++) {
+      chips[i].dataset.state = states[i];
+      chips[i].querySelector(".st").textContent = STATE_LABEL[states[i]];
+      if (states[i] === "buy") buys++;
+      else if (states[i] === "sell") sells++;
+      else waits++;
+    }
+    // WAIT (Neutral) votes are excluded from the aggregate, per the published rule.
+    var voting = buys + sells;
+    var score = voting ? (buys - sells) / voting : 0; // -1 … +1
+    var zoneIdx = voting === 0 ? 2 :
+                  score <= -0.6 ? 0 : score <= -0.2 ? 1 :
+                  score < 0.2 ? 2 : score < 0.6 ? 3 : 4;
+    var angle = (score + 1) / 2 * 180 - 90; // -90 (far left) … +90 (far right)
+    needle.style.transform = "rotate(" + angle + "deg)";
+    document.getElementById("gauge-reading").textContent = ZONES[zoneIdx].label;
+    document.getElementById("gauge-counts").textContent =
+      "📈 " + buys + " up · 📉 " + sells + " down · ⏸ " + waits + " wait (not counted)";
+  }
+
+  /* ---------- Forecast chart (example data) ---------- */
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  // Hand-made example: average path with a widening min–max cone (uncertainty grows with time).
+  var AVG = [100, 103, 101, 106, 110, 108, 113, 117, 115, 120, 124, 128];
+  var DATA = AVG.map(function (a, i) {
+    var spread = 4 + i * 1.8;
+    return { m: MONTHS[i], min: Math.round(a - spread), avg: a, max: Math.round(a + spread) };
+  });
+
+  var chart = document.getElementById("forecast-chart");
+  var W = 900, H = 380, PAD = { l: 52, r: 20, t: 16, b: 34 };
+  var yMin = 80, yMax = 155;
+  function sx(i) { return PAD.l + i * (W - PAD.l - PAD.r) / (DATA.length - 1); }
+  function sy(val) { return PAD.t + (yMax - val) / (yMax - yMin) * (H - PAD.t - PAD.b); }
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(GNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || chart).appendChild(e);
+    return e;
+  }
+
+  function buildChart() {
+    chart.innerHTML = "";
+    // Gridlines + y ticks
+    for (var val = 80; val <= 150; val += 10) {
+      el("line", { x1: PAD.l, x2: W - PAD.r, y1: sy(val), y2: sy(val),
+                   stroke: v("--grid"), "stroke-width": 1 });
+      el("text", { x: PAD.l - 8, y: sy(val) + 4, "text-anchor": "end",
+                   "font-size": 12, fill: v("--text-muted") }).textContent = "$" + val;
+    }
+    // Min–max band
+    var top = DATA.map(function (d, i) { return sx(i) + "," + sy(d.max); }).join(" L");
+    var bot = DATA.slice().reverse().map(function (d, i) {
+      return sx(DATA.length - 1 - i) + "," + sy(d.min); }).join(" L");
+    el("path", { d: "M" + top + " L" + bot + " Z", fill: v("--band"), opacity: 0.55 });
+    // Average line
+    var lineD = DATA.map(function (d, i) {
+      return (i ? "L" : "M") + sx(i) + "," + sy(d.avg); }).join(" ");
+    el("path", { d: lineD, fill: "none", stroke: v("--series-1"),
+                 "stroke-width": 2.5, "stroke-linejoin": "round" });
+    // Direct labels at the last point (selective, not on every point)
+    var last = DATA[DATA.length - 1], lx = sx(DATA.length - 1);
+    [["max", -8], ["avg", 4], ["min", 14]].forEach(function (pair) {
+      var key = pair[0];
+      el("text", { x: lx - 6, y: sy(last[key]) + pair[1], "text-anchor": "end",
+                   "font-size": 12, "font-weight": key === "avg" ? 700 : 400,
+                   fill: key === "avg" ? v("--text-primary") : v("--text-secondary")
+                 }).textContent = (key === "avg" ? "Average $" : key === "max" ? "Max $" : "Min $") + last[key];
+    });
+    // X labels
+    DATA.forEach(function (d, i) {
+      el("text", { x: sx(i), y: H - 10, "text-anchor": "middle",
+                   "font-size": 12, fill: v("--text-muted") }).textContent = d.m;
+    });
+    // Baseline
+    el("line", { x1: PAD.l, x2: W - PAD.r, y1: H - PAD.b, y2: H - PAD.b,
+                 stroke: v("--baseline"), "stroke-width": 1 });
+    // Hover layer: crosshair + dot
+    hoverG = el("g", { style: "display:none" });
+    crossLine = el("line", { y1: PAD.t, y2: H - PAD.b, stroke: v("--baseline"),
+                             "stroke-width": 1, "stroke-dasharray": "3,3" }, hoverG);
+    hoverDot = el("circle", { r: 5, fill: v("--series-1"), stroke: v("--surface-1"),
+                              "stroke-width": 2 }, hoverG);
+    // Transparent hit rect
+    var hit = el("rect", { x: PAD.l, y: PAD.t, width: W - PAD.l - PAD.r,
+                           height: H - PAD.t - PAD.b, fill: "transparent" });
+    hit.addEventListener("mousemove", onMove);
+    hit.addEventListener("mouseleave", onLeave);
+  }
+
+  var hoverG, crossLine, hoverDot;
+  var tooltip = document.getElementById("tooltip");
+  var wrapEl = document.getElementById("chart-wrap");
+
+  function onMove(evt) {
+    var rect = chart.getBoundingClientRect();
+    var xView = (evt.clientX - rect.left) * (W / rect.width);
+    var i = Math.round((xView - PAD.l) / ((W - PAD.l - PAD.r) / (DATA.length - 1)));
+    i = Math.max(0, Math.min(DATA.length - 1, i));
+    var d = DATA[i];
+    hoverG.style.display = "";
+    crossLine.setAttribute("x1", sx(i)); crossLine.setAttribute("x2", sx(i));
+    hoverDot.setAttribute("cx", sx(i)); hoverDot.setAttribute("cy", sy(d.avg));
+    tooltip.style.display = "block";
+    tooltip.innerHTML =
+      '<div class="tt-m"></div>' +
+      '<div class="tt-r"><span>📈 Maximum</span><b></b></div>' +
+      '<div class="tt-r"><span>📊 Average</span><b></b></div>' +
+      '<div class="tt-r"><span>📉 Minimum</span><b></b></div>';
+    tooltip.querySelector(".tt-m").textContent = d.m + " (example)";
+    var bs = tooltip.querySelectorAll("b");
+    bs[0].textContent = "$" + d.max; bs[1].textContent = "$" + d.avg; bs[2].textContent = "$" + d.min;
+    var wr = wrapEl.getBoundingClientRect();
+    var px = sx(i) / W * wr.width;
+    var left = px + 14;
+    if (left + 150 > wr.width) left = px - 160;
+    tooltip.style.left = left + "px";
+    tooltip.style.top = (sy(d.avg) / H * wr.height - 20) + "px";
+  }
+  function onLeave() {
+    hoverG.style.display = "none";
+    tooltip.style.display = "none";
+  }
+
+  // Table view (accessibility)
+  var tbody = document.querySelector("#data-table tbody");
+  DATA.forEach(function (d) {
+    var tr = document.createElement("tr");
+    [d.m, "$" + d.min, "$" + d.avg, "$" + d.max].forEach(function (c) {
+      var td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  /* ---------- Rebuild on theme change (colors are read from CSS vars) ---------- */
+  function buildAll() {
+    css = getComputedStyle(document.documentElement);
+    buildGauge();
+    buildChart();
+    render();
+  }
+  buildAll();
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", buildAll);
+  new MutationObserver(buildAll).observe(document.documentElement,
+    { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+</body>
+</html>
