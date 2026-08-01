@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Salted Vine — Craft Beer &amp; Coastal Wine | Pismo Beach, CA</title>
+  <meta name="description" content="The Salted Vine is Pismo Beach's home for Central Coast craft beer and Edna Valley wine. 24 rotating taps, a curated cellar, ocean-view patio, live music, and coastal small plates — steps from the pier." />
+  <meta name="theme-color" content="#0f2e33" />
+  <link rel="canonical" href="https://thesaltedvine.example.com/" />
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Salted Vine — Craft Beer &amp; Coastal Wine, Pismo Beach" />
+  <meta property="og:description" content="24 rotating taps, Edna Valley wines, ocean-view patio. Steps from the Pismo Beach pier." />
+  <meta property="og:url" content="https://thesaltedvine.example.com/" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Salted Vine — Pismo Beach Beer &amp; Wine" />
+  <meta name="twitter:description" content="Craft beer, coastal wine, and sunsets over the pier." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B7%3C/text%3E%3C/svg%3E" />
+
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- LocalBusiness structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "The Salted Vine",
+    "description": "Craft beer taproom and coastal wine bar in Pismo Beach, California.",
+    "servesCuisine": "Small plates, coastal California",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "780 Price Street",
+      "addressLocality": "Pismo Beach",
+      "addressRegion": "CA",
+      "postalCode": "93449",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 35.1428, "longitude": -120.6413 },
+    "url": "https://thesaltedvine.example.com/",
+    "telephone": "+1-805-555-0148",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "14:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "21:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ AGE GATE ============ -->
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate__card">
+      <div class="age-gate__mark" aria-hidden="true">🌊</div>
+      <h1 id="ageGateTitle">The Salted Vine</h1>
+      <p class="age-gate__tag">Pismo Beach &middot; Est. 2016</p>
+      <p>You must be 21 or older to ride this wave.</p>
+      <div class="age-gate__actions">
+        <button class="btn btn--primary" id="ageYes">I'm 21 or older</button>
+        <button class="btn btn--ghost" id="ageNo">Not yet</button>
+      </div>
+      <p class="age-gate__fine">Please drink responsibly. Never drink and drive.</p>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary">
+      <a class="nav__brand" href="#top">
+        <span class="nav__brand-mark" aria-hidden="true">🍷</span>
+        <span class="nav__brand-text">The <em>Salted</em> Vine</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#taps">On Tap</a></li>
+        <li><a href="#cellar">Wine Cellar</a></li>
+        <li><a href="#pairings">Pairings</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="btn btn--small btn--primary" href="#visit">Reserve a Table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__inner container">
+        <p class="hero__eyebrow reveal">Pismo Beach, California — steps from the pier</p>
+        <h1 class="hero__title reveal">Where the <span class="accent-gold">hops</span> meet the <span class="accent-rose">coast</span></h1>
+        <p class="hero__sub reveal">24 rotating Central Coast taps. A cellar deep in Edna Valley &amp; Arroyo Grande wines. One unbeatable sunset.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary btn--lg" href="#taps">See what's pouring</a>
+          <a class="btn btn--outline btn--lg" href="#cellar">Browse the cellar</a>
+        </div>
+        <ul class="hero__stats reveal" aria-label="Highlights">
+          <li><strong data-count="24">0</strong><span>rotating taps</span></li>
+          <li><strong data-count="120">0</strong><span>cellar selections</span></li>
+          <li><strong data-count="9">0</strong><span>years on the coast</span></li>
+        </ul>
+      </div>
+      <!-- layered ocean waves -->
+      <div class="hero__waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 190" preserveAspectRatio="none">
+          <path class="wave wave--1" d="M0,96 C240,160 480,32 720,64 C960,96 1200,160 1440,112 L1440,190 L0,190 Z"/>
+          <path class="wave wave--2" d="M0,128 C280,80 520,176 760,144 C1000,112 1240,64 1440,128 L1440,190 L0,190 Z"/>
+          <path class="wave wave--3" d="M0,160 C320,128 640,184 960,160 C1160,146 1320,140 1440,160 L1440,190 L0,190 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Fresh from the coast</span><span>•</span><span>Edna Valley Pinot</span><span>•</span><span>West Coast IPAs</span><span>•</span><span>Live music Fridays</span><span>•</span><span>Dog-friendly patio</span><span>•</span>
+        <span>Fresh from the coast</span><span>•</span><span>Edna Valley Pinot</span><span>•</span><span>West Coast IPAs</span><span>•</span><span>Live music Fridays</span><span>•</span><span>Dog-friendly patio</span><span>•</span>
+      </div>
+    </div>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story">
+      <div class="container grid-2">
+        <div class="story__media reveal" aria-hidden="true">
+          <div class="story__photo story__photo--a"><span>🌅</span><p>Sunset over the pier</p></div>
+          <div class="story__photo story__photo--b"><span>🍺</span><p>Poured fresh daily</p></div>
+        </div>
+        <div class="story__copy">
+          <p class="section__eyebrow reveal">Our Story</p>
+          <h2 class="section__title reveal">Salt air. Small batches. <br />Big Central Coast heart.</h2>
+          <p class="reveal">The Salted Vine started in 2016 with a simple idea: the best beer and wine on the Central Coast shouldn't require leaving the beach to find. We pour exclusively from producers within 100 miles — the fog-kissed vineyards of Edna Valley, the bold cellars of Paso Robles, and the scrappy brewhouses of San Luis Obispo county.</p>
+          <p class="reveal">Every tap rotates. Every bottle has a story. And every evening ends the same way it should — with the sun sliding into the Pacific right outside our patio rail.</p>
+          <ul class="story__badges reveal">
+            <li>🏄 Locally owned</li>
+            <li>🍇 100-mile sourcing</li>
+            <li>🐕 Dog-friendly patio</li>
+            <li>🎶 Live music weekly</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAP LIST ============ -->
+    <section class="section section--dark taps" id="taps">
+      <div class="container">
+        <p class="section__eyebrow reveal">On Tap This Week</p>
+        <h2 class="section__title reveal">The Tap List</h2>
+        <p class="section__lede reveal">Rotating weekly. Ask about our 4-pour flight boards — build your own for $14.</p>
+
+        <div class="filterbar reveal" role="tablist" aria-label="Filter beers by style">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="ipa" role="tab" aria-selected="false">IPA</button>
+          <button class="chip" data-filter="lager" role="tab" aria-selected="false">Lager</button>
+          <button class="chip" data-filter="sour" role="tab" aria-selected="false">Sour</button>
+          <button class="chip" data-filter="stout" role="tab" aria-selected="false">Stout &amp; Dark</button>
+        </div>
+
+        <div class="cards" id="tapCards">
+          <article class="card reveal" data-style="ipa">
+            <div class="card__pour" style="--pour:#e8a53a" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3>Pier Pressure IPA</h3>
+              <p class="card__meta">West Coast IPA &middot; SLO Brew Co.</p>
+              <p>Pine, grapefruit pith, and a bone-dry finish. The house favorite since day one.</p>
+              <p class="card__stats"><span>6.8% ABV</span><span>65 IBU</span><span>$8 pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="lager">
+            <div class="card__pour" style="--pour:#f3d27a" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3>Butterfly Grove Pilsner</h3>
+              <p class="card__meta">Czech-style Pilsner &middot; Monarch Brewing</p>
+              <p>Crisp, floral, endlessly crushable. Named for our overwintering monarchs.</p>
+              <p class="card__stats"><span>5.0% ABV</span><span>32 IBU</span><span>$7 pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="sour">
+            <div class="card__pour" style="--pour:#e2637f" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3>Tidal Tart: Boysenberry</h3>
+              <p class="card__meta">Fruited Sour &middot; Salt Flat Ales</p>
+              <p>Kettle-soured with local boysenberries. Bright, jammy, beach-day perfect.</p>
+              <p class="card__stats"><span>4.5% ABV</span><span>8 IBU</span><span>$8 pour</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="stout">
+            <div class="card__pour" style="--pour:#4a2e1e" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3>Foghorn Nitro Stout</h3>
+              <p class="card__meta">Dry Irish Stout on Nitro &middot; Dunes End Brewery</p>
+              <p>Velvet cascade, roasted barley, espresso finish. Watch it settle.</p>
+              <p class="card__stats"><span>4.8% ABV</span><span>38 IBU</span><span>$8 pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="ipa">
+            <div class="card__pour" style="--pour:#f0b84c" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3>Hazy Point Break</h3>
+              <p class="card__meta">Hazy IPA &middot; Shell Beach Brewing</p>
+              <p>Citra and Mosaic double dry-hop. Mango, tangerine, pillow-soft body.</p>
+              <p class="card__stats"><span>7.2% ABV</span><span>45 IBU</span><span>$9 pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="lager">
+            <div class="card__pour" style="--pour:#c8801f" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3>Dunes Amber Lager</h3>
+              <p class="card__meta">Vienna Lager &middot; Oceano Beerworks</p>
+              <p>Toasty malt backbone with a clean lager snap. Campfire-on-the-beach energy.</p>
+              <p class="card__stats"><span>5.4% ABV</span><span>24 IBU</span><span>$7 pint</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WINE CELLAR ============ -->
+    <section class="section cellar" id="cellar">
+      <div class="container">
+        <p class="section__eyebrow reveal">The Cellar</p>
+        <h2 class="section__title reveal">Coastal Wines, Poured Proud</h2>
+        <p class="section__lede reveal">Our list leans hard into the fog-cooled vineyards of Edna Valley and Arroyo Grande Valley — some of the longest growing seasons in California.</p>
+
+        <div class="wine-grid">
+          <article class="wine reveal">
+            <div class="wine__band wine__band--rose" aria-hidden="true"></div>
+            <h3>Whale Rock Rosé of Pinot Noir</h3>
+            <p class="wine__origin">Edna Valley &middot; 2024</p>
+            <p>Wild strawberry, sea spray, and a whisper of white pepper. Our patio's best seller.</p>
+            <p class="wine__price"><span>$12 glass</span><span>$44 bottle</span></p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--white" aria-hidden="true"></div>
+            <h3>Fog Line Chardonnay</h3>
+            <p class="wine__origin">Arroyo Grande Valley &middot; 2023</p>
+            <p>Lightly oaked, Meyer lemon and crushed shell minerality. Built for oysters.</p>
+            <p class="wine__price"><span>$13 glass</span><span>$48 bottle</span></p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--red" aria-hidden="true"></div>
+            <h3>Pismo Point Pinot Noir</h3>
+            <p class="wine__origin">Edna Valley &middot; 2022</p>
+            <p>Bing cherry, forest floor, silky tannin. The bottle we'd take to a desert island.</p>
+            <p class="wine__price"><span>$15 glass</span><span>$58 bottle</span></p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--deep" aria-hidden="true"></div>
+            <h3>Backroad Syrah</h3>
+            <p class="wine__origin">Paso Robles &middot; 2021</p>
+            <p>Blackberry, smoked meat, cracked pepper. For the bold-hearted.</p>
+            <p class="wine__price"><span>$14 glass</span><span>$52 bottle</span></p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--sparkling" aria-hidden="true"></div>
+            <h3>Salt &amp; Sparkle Brut</h3>
+            <p class="wine__origin">Central Coast &middot; NV</p>
+            <p>Méthode champenoise, green apple and brioche. Sunset toasts, mandatory.</p>
+            <p class="wine__price"><span>$12 glass</span><span>$46 bottle</span></p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--white" aria-hidden="true"></div>
+            <h3>Cliffside Albariño</h3>
+            <p class="wine__origin">Edna Valley &middot; 2024</p>
+            <p>Zesty lime, white peach, saline finish. Tastes like the view.</p>
+            <p class="wine__price"><span>$12 glass</span><span>$44 bottle</span></p>
+          </article>
+        </div>
+
+        <div class="cellar__cta reveal">
+          <p>Wine flights every day, 2–5pm — three 2.5oz pours, $16.</p>
+          <a class="btn btn--primary" href="#visit">Book a tasting</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAIRINGS ============ -->
+    <section class="section section--sand pairings" id="pairings">
+      <div class="container">
+        <p class="section__eyebrow reveal">From the Kitchen</p>
+        <h2 class="section__title reveal">Made to Pair</h2>
+        <p class="section__lede reveal">Coastal small plates built around what's pouring. Menu changes with the catch and the season.</p>
+        <div class="pair-grid">
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🦪</span>
+            <h3>Morro Bay Oysters</h3>
+            <p>Half-dozen with cucumber mignonette. <em>Pair: Fog Line Chardonnay</em></p>
+            <span class="pair__price">$21</span>
+          </div>
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🌮</span>
+            <h3>Baja Fish Tacos</h3>
+            <p>Beer-battered local catch, chipotle crema. <em>Pair: Butterfly Grove Pilsner</em></p>
+            <span class="pair__price">$16</span>
+          </div>
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🧀</span>
+            <h3>Central Coast Cheese Board</h3>
+            <p>Three local cheeses, honeycomb, marcona almonds. <em>Pair: Pismo Point Pinot</em></p>
+            <span class="pair__price">$24</span>
+          </div>
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🥨</span>
+            <h3>Brewhouse Pretzel</h3>
+            <p>Warm Bavarian twist, stout beer cheese. <em>Pair: Foghorn Nitro Stout</em></p>
+            <span class="pair__price">$12</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="section section--dark events" id="events">
+      <div class="container">
+        <p class="section__eyebrow reveal">Happening at the Vine</p>
+        <h2 class="section__title reveal">Upcoming Events</h2>
+        <div class="event-list">
+          <article class="event reveal">
+            <div class="event__date"><span>AUG</span><strong>08</strong></div>
+            <div class="event__body">
+              <h3>Friday Live: The Tidewalkers</h3>
+              <p>Surf-folk trio on the patio. No cover. Sunset set starts at 6:30pm.</p>
+            </div>
+            <span class="event__tag">Live Music</span>
+          </article>
+          <article class="event reveal">
+            <div class="event__date"><span>AUG</span><strong>14</strong></div>
+            <div class="event__body">
+              <h3>Edna Valley Winemaker Night</h3>
+              <p>Meet-the-maker flight and Q&amp;A with a guest winemaker. $25, includes pours.</p>
+            </div>
+            <span class="event__tag">Tasting</span>
+          </article>
+          <article class="event reveal">
+            <div class="event__date"><span>AUG</span><strong>21</strong></div>
+            <div class="event__body">
+              <h3>Fresh Hop Tap Takeover</h3>
+              <p>Six harvest-fresh hop beers from SLO county breweries, one night only.</p>
+            </div>
+            <span class="event__tag">Tap Takeover</span>
+          </article>
+          <article class="event reveal">
+            <div class="event__date"><span>AUG</span><strong>28</strong></div>
+            <div class="event__body">
+              <h3>Pints for the Pier</h3>
+              <p>$1 from every pour goes to Pismo Beach pier &amp; dune conservation.</p>
+            </div>
+            <span class="event__tag">Community</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section quotes">
+      <div class="container">
+        <p class="section__eyebrow reveal">Kind Words</p>
+        <h2 class="section__title reveal">From Our Regulars</h2>
+        <div class="quote-grid">
+          <blockquote class="quote reveal">
+            <p>"Best sunset happy hour on the Central Coast. The rosé flight with oysters is a ritual now."</p>
+            <footer>— Maya R., San Luis Obispo <span aria-hidden="true">★★★★★</span></footer>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>"The tap list actually rotates — I've been coming for two years and I'm still finding new beers."</p>
+            <footer>— Dan K., Arroyo Grande <span aria-hidden="true">★★★★★</span></footer>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>"They let our golden retriever on the patio and brought her a water bowl before our first pour arrived."</p>
+            <footer>— The Hendersons, Fresno <span aria-hidden="true">★★★★★</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section section--sand visit" id="visit">
+      <div class="container grid-2">
+        <div>
+          <p class="section__eyebrow reveal">Come Say Hi</p>
+          <h2 class="section__title reveal">Find Us by the Pier</h2>
+          <address class="visit__info reveal">
+            <p><strong>The Salted Vine</strong><br />780 Price Street<br />Pismo Beach, CA 93449</p>
+            <p><a href="tel:+18055550148">(805) 555-0148</a><br /><a href="mailto:hello@thesaltedvine.example.com">hello@thesaltedvine.example.com</a></p>
+          </address>
+          <table class="visit__hours reveal">
+            <caption class="visually-hidden">Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Mon–Thu</th><td>2pm – 10pm</td></tr>
+              <tr><th scope="row">Fri–Sat</th><td>12pm – 11pm</td></tr>
+              <tr><th scope="row">Sunday</th><td>12pm – 9pm</td></tr>
+            </tbody>
+          </table>
+          <p class="visit__note reveal">🚗 Free 2-hour parking on Price St. &middot; 🚶 5-minute walk to the pier &middot; 🐕 Dogs welcome on the patio</p>
+        </div>
+        <div class="visit__form-wrap reveal">
+          <h3>Reserve a table or book a tasting</h3>
+          <form class="form" id="reserveForm" novalidate>
+            <div class="form__row">
+              <label for="fName">Name</label>
+              <input id="fName" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="form__row">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="form__row form__row--split">
+              <div>
+                <label for="fDate">Date</label>
+                <input id="fDate" name="date" type="date" required />
+              </div>
+              <div>
+                <label for="fParty">Party size</label>
+                <select id="fParty" name="party">
+                  <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__row">
+              <label for="fMsg">Anything we should know?</label>
+              <textarea id="fMsg" name="message" rows="3" placeholder="Birthday, wine flight, patio seat for the sunset…"></textarea>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Request Reservation</button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter">
+      <div class="container newsletter__inner reveal">
+        <div>
+          <h2>The Tide Report</h2>
+          <p>New taps, cellar drops, and event invites. One email a week, no spam — surf's honor.</p>
+        </div>
+        <form class="newsletter__form" id="newsForm" novalidate>
+          <label class="visually-hidden" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <button class="btn btn--gold" type="submit">Subscribe</button>
+          <p class="form__status" id="newsStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__brand">The <em>Salted</em> Vine</p>
+        <p>Craft beer &amp; coastal wine<br />Pismo Beach, California</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#taps">On Tap</a></li>
+          <li><a href="#cellar">Wine Cellar</a></li>
+          <li><a href="#events">Events</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Follow the Tide</h3>
+        <ul class="site-footer__social">
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="Untappd">Untappd</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>780 Price Street<br />Pismo Beach, CA 93449<br /><a href="tel:+18055550148">(805) 555-0148</a></p>
+      </div>
+    </div>
+    <div class="container site-footer__legal">
+      <p>&copy; <span id="year">2026</span> The Salted Vine. Please enjoy responsibly — must be 21+.</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
