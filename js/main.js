@@ -15,7 +15,7 @@
   }
 
   try {
-    if (sessionStorage.getItem("sv-age-ok") === "1") {
+    if (sessionStorage.getItem("tb-age-ok") === "1") {
       gate.classList.add("is-hidden");
     } else {
       document.body.style.overflow = "hidden";
@@ -25,16 +25,16 @@
   }
 
   ageYes.addEventListener("click", function () {
-    try { sessionStorage.setItem("sv-age-ok", "1"); } catch (e) { /* private mode */ }
+    try { sessionStorage.setItem("tb-age-ok", "1"); } catch (e) { /* private mode */ }
     hideGate();
   });
 
   ageNo.addEventListener("click", function () {
     var card = gate.querySelector(".age-gate__card");
     card.innerHTML =
-      '<div class="age-gate__mark" aria-hidden="true">🏖️</div>' +
-      "<h1>See you in a few years!</h1>" +
-      "<p>In the meantime, the Pismo Beach pier is beautiful this time of day.</p>" +
+      '<p class="age-gate__mark" aria-hidden="true">🏖️</p>' +
+      "<h1>Catch you in a few years!</h1>" +
+      "<p>Until then, the waves at the Pismo pier are free and all-ages.</p>" +
       '<div class="age-gate__actions"><a class="btn btn--primary" href="https://www.pismobeach.org" rel="noopener">Explore Pismo Beach</a></div>';
   });
 
@@ -177,12 +177,12 @@
   handleForm(
     "reserveForm",
     "formStatus",
-    "🌊 Request received! We'll confirm by email within a few hours."
+    "🌊 Message sent! We'll get back to you shortly — or just paddle in."
   );
   handleForm(
     "newsForm",
     "newsStatus",
-    "🍻 You're on the list — welcome to the Tide Report!"
+    "🤙 You're on the list — first Surf Report is on its way!"
   );
 
   /* ---------- Footer year ---------- */
