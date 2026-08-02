@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Boardroom — Surf Pub | Craft Beer &amp; Wine, Pismo Beach, CA</title>
+  <meta name="description" content="The Boardroom is Pismo Beach's original surf pub — surfboards in the ceiling, 4 big screens for the game, 12 rotating craft handles, a 100+ bottle library, Central Coast wine, good eats and good tunes, steps from the pier since 2009. Happy hour daily 4–6pm." />
+  <meta name="theme-color" content="#0d2b33" />
+  <link rel="canonical" href="https://www.boardroompismobeach.com/" />
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Boardroom — Surf Pub | Pismo Beach, CA" />
+  <meta property="og:description" content="12 rotating handles. 100+ bottles. Steps from the pier since 2009. Happy hour daily 4–6pm." />
+  <meta property="og:url" content="https://www.boardroompismobeach.com/" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Boardroom — Pismo Beach Surf Pub" />
+  <meta name="twitter:description" content="Craft beer, wine, and drinkin' food at the foot of the Pismo pier." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%84%3C/text%3E%3C/svg%3E" />
+
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- LocalBusiness structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "The Boardroom",
+    "alternateName": "The Boardroom Surf Pub",
+    "description": "Surf pub in Pismo Beach, California — surfboards in the ceiling, four large TVs for sports, 12 rotating craft beer handles, 100+ bottle list, wine, flatbread pizzas, sandwiches, and salads, with good music always on. Steps from the Pismo Beach pier since 2009.",
+    "servesCuisine": "Pub food, flatbread pizza, sandwiches, salads",
+    "priceRange": "$$",
+    "foundingDate": "2009",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "160 Hinds Ave",
+      "addressLocality": "Pismo Beach",
+      "addressRegion": "CA",
+      "postalCode": "93449",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 35.1395, "longitude": -120.6428 },
+    "url": "https://www.boardroompismobeach.com/",
+    "telephone": "+1-805-295-6222",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday"], "opens": "14:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "12:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "24:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "22:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ AGE GATE ============ -->
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate__card">
+      <p class="age-gate__mark" aria-hidden="true">🏄</p>
+      <p class="age-gate__script">Pismo Beach, California</p>
+      <h1 id="ageGateTitle">The Boardroom</h1>
+      <p class="age-gate__tag">Surf Pub &middot; Est. 2009</p>
+      <p>You've got to be 21+ to paddle out with us.</p>
+      <div class="age-gate__actions">
+        <button class="btn btn--primary" id="ageYes">I'm 21 or older</button>
+        <button class="btn btn--ghost" id="ageNo">Still grommin'</button>
+      </div>
+      <p class="age-gate__fine">Please drink responsibly. Never drink and drive.</p>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary">
+      <a class="nav__brand" href="#top">
+        <span class="nav__brand-text">The Boardroom</span>
+        <span class="nav__brand-sub">Surf Pub &middot; Pismo Beach</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#story">The Pub</a></li>
+        <li><a href="#taps">The Lineup</a></li>
+        <li><a href="#bottles">Bottles &amp; Wine</a></li>
+        <li><a href="#grub">Grub</a></li>
+        <li><a href="#events">Calendar</a></li>
+        <li><a href="#visit">Find Us</a></li>
+        <li><a class="btn btn--small btn--primary" href="#visit">Paddle In</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__inner container">
+        <div class="hero__copy">
+          <p class="hero__script reveal">Steps from the Pismo pier &middot; since &rsquo;09</p>
+          <h1 class="hero__title reveal">
+            <span class="hero__line">Pismo's</span>
+            <span class="hero__line hero__line--hollow">Original</span>
+            <span class="hero__line">Surf Pub</span>
+          </h1>
+          <p class="hero__sub reveal">Twelve rotating craft handles and a hundred-plus bottle library. Boards in the ceiling, the game on four big screens, good tunes, good eats — all a barefoot walk from the sand.</p>
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary btn--lg" href="#taps">Check the lineup</a>
+            <a class="btn btn--outline btn--lg" href="#visit">Happy hour daily 4–6</a>
+          </div>
+          <ul class="hero__stats reveal" aria-label="Highlights">
+            <li><strong><span data-count="12">0</span></strong><span>rotating handles</span></li>
+            <li><strong><span data-count="100">0</span>+</strong><span>bottles in the library</span></li>
+            <li><strong>&rsquo;09</strong><span>est. at the pier</span></li>
+          </ul>
+        </div>
+        <div class="hero__art reveal" aria-hidden="true">
+          <div class="board board--back"></div>
+          <div class="board board--front"><span class="board__badge">TB</span></div>
+        </div>
+      </div>
+      <!-- layered ocean waves -->
+      <div class="hero__waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 190" preserveAspectRatio="none">
+          <path class="wave wave--1" d="M0,96 C240,160 480,32 720,64 C960,96 1200,160 1440,112 L1440,190 L0,190 Z"/>
+          <path class="wave wave--2" d="M0,128 C280,80 520,176 760,144 C1000,112 1240,64 1440,128 L1440,190 L0,190 Z"/>
+          <path class="wave wave--3" d="M0,160 C320,128 640,184 960,160 C1160,146 1320,140 1440,160 L1440,190 L0,190 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>12 rotating handles</span><span>◆</span><span>100+ bottle library</span><span>◆</span><span>Happy hour daily 4–6</span><span>◆</span><span>Boards in the ceiling</span><span>◆</span><span>4 big screens</span><span>◆</span><span>Good eats &amp; good tunes</span><span>◆</span>
+        <span>12 rotating handles</span><span>◆</span><span>100+ bottle library</span><span>◆</span><span>Happy hour daily 4–6</span><span>◆</span><span>Boards in the ceiling</span><span>◆</span><span>4 big screens</span><span>◆</span><span>Good eats &amp; good tunes</span><span>◆</span>
+      </div>
+    </div>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story">
+      <div class="container grid-2">
+        <div class="story__media reveal" aria-hidden="true">
+          <div class="story__photo story__photo--a"><span>🏄</span><p>Boards in the ceiling</p></div>
+          <div class="story__photo story__photo--b"><span>📺</span><p>Four screens, every game</p></div>
+        </div>
+        <div class="story__copy">
+          <p class="section__eyebrow reveal">The Pub</p>
+          <h2 class="section__title reveal">Board meetings, <span class="scribble">reinvented</span></h2>
+          <p class="reveal">The Boardroom opened in the summer of 2009 at the foot of the Pismo Beach pier, and it's been the town's living room ever since. Look up — the surfboards are in the ceiling. Look around — four big screens with the game on, good music in the air, and sand on the floor. Nobody minds.</p>
+          <p class="reveal">Our twelve draft handles never sit still: expect three or four IPAs, a sour, an imperial stout, and a rotating cast of everything in between, heavy on California craft. When the taps aren't enough, the bottle library runs more than a hundred deep from all over the world.</p>
+          <ul class="story__badges reveal">
+            <li>🏄 Boards in the ceiling</li>
+            <li>📺 4 big screens for the game</li>
+            <li>🎶 Good tunes, always on</li>
+            <li>🍺 CA craft, poured proud</li>
+            <li>🌮 Drinkin' food done right</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAP LINEUP ============ -->
+    <section class="section section--dark taps" id="taps">
+      <div class="container">
+        <p class="section__eyebrow reveal">On Draft</p>
+        <h2 class="section__title reveal">This Week's Lineup</h2>
+        <p class="section__lede reveal">Twelve handles, constantly rotating — the board below is a sample set, so call it a surf report, not a promise. Ask your bartender what just kicked and what just tapped.</p>
+
+        <div class="filterbar reveal" role="tablist" aria-label="Filter beers by style">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Whole Lineup</button>
+          <button class="chip" data-filter="ipa" role="tab" aria-selected="false">IPA</button>
+          <button class="chip" data-filter="crisp" role="tab" aria-selected="false">Crisp &amp; Golden</button>
+          <button class="chip" data-filter="sour" role="tab" aria-selected="false">Sour &amp; Cider</button>
+          <button class="chip" data-filter="dark" role="tab" aria-selected="false">Dark</button>
+        </div>
+
+        <div class="cards" id="tapCards">
+          <article class="card reveal" data-style="crisp">
+            <div class="card__pour" style="--pour:#f3d27a" aria-hidden="true"><span>01</span></div>
+            <div class="card__body">
+              <h3>Firestone Walker — Pivo Pils</h3>
+              <p class="card__meta">German-style Pilsner &middot; Paso Robles, CA</p>
+              <p>Spicy noble hops, cracker-crisp finish. The move after a morning session.</p>
+              <p class="card__stats"><span>5.3% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="crisp">
+            <div class="card__pour" style="--pour:#f0c04c" aria-hidden="true"><span>02</span></div>
+            <div class="card__body">
+              <h3>Firestone Walker — 805</h3>
+              <p class="card__meta">Blonde Ale &middot; Paso Robles, CA</p>
+              <p>The Central Coast's house beer. Smooth, easy, endlessly repeatable.</p>
+              <p class="card__stats"><span>4.7% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="crisp">
+            <div class="card__pour" style="--pour:#f2a13d" aria-hidden="true"><span>03</span></div>
+            <div class="card__body">
+              <h3>SLO Brew — Cali Squeeze</h3>
+              <p class="card__meta">Blood Orange Hefeweizen &middot; San Luis Obispo, CA</p>
+              <p>Juicy citrus over a soft wheat body. Sunshine in a glass.</p>
+              <p class="card__stats"><span>5.4% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="ipa">
+            <div class="card__pour" style="--pour:#e8a53a" aria-hidden="true"><span>04</span></div>
+            <div class="card__body">
+              <h3>Liquid Gravity — Rotating IPA</h3>
+              <p class="card__meta">West Coast IPA &middot; San Luis Obispo, CA</p>
+              <p>Whatever's freshest from SLO's hop wizards. Bright, resinous, dangerous.</p>
+              <p class="card__stats"><span>~7% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="ipa">
+            <div class="card__pour" style="--pour:#d98c2b" aria-hidden="true"><span>05</span></div>
+            <div class="card__body">
+              <h3>Russian River — Pliny the Elder</h3>
+              <p class="card__meta">Double IPA &middot; Santa Rosa, CA</p>
+              <p>A legend, when we can get it. If it's on, don't overthink it.</p>
+              <p class="card__stats"><span>8.0% ABV</span><span>Pour</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="ipa">
+            <div class="card__pour" style="--pour:#f0b84c" aria-hidden="true"><span>06</span></div>
+            <div class="card__body">
+              <h3>Humble Sea — Rotating Foggy IPA</h3>
+              <p class="card__meta">Hazy IPA &middot; Santa Cruz, CA</p>
+              <p>Pillow-soft, tropical, and gone fast. Fog you can drink.</p>
+              <p class="card__stats"><span>~6.8% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="crisp">
+            <div class="card__pour" style="--pour:#efd9a0" aria-hidden="true"><span>07</span></div>
+            <div class="card__body">
+              <h3>There Does Not Exist — Rotating Lager</h3>
+              <p class="card__meta">Craft Lager &middot; San Luis Obispo, CA</p>
+              <p>SLO's lager obsessives. Precise, clean, quietly brilliant.</p>
+              <p class="card__stats"><span>~5% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="sour">
+            <div class="card__pour" style="--pour:#e2637f" aria-hidden="true"><span>08</span></div>
+            <div class="card__body">
+              <h3>Almanac — Rotating Fruited Sour</h3>
+              <p class="card__meta">Sour Ale &middot; Alameda, CA</p>
+              <p>Tart, fruit-loaded, and built for a hot day on the boardwalk.</p>
+              <p class="card__stats"><span>~5% ABV</span><span>Pour</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="ipa">
+            <div class="card__pour" style="--pour:#c8801f" aria-hidden="true"><span>09</span></div>
+            <div class="card__body">
+              <h3>BarrelHouse — Rotating Handle</h3>
+              <p class="card__meta">Brewery's Choice &middot; Paso Robles, CA</p>
+              <p>Whatever BarrelHouse is proudest of this week ends up here.</p>
+              <p class="card__stats"><span>Varies</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="crisp">
+            <div class="card__pour" style="--pour:#e6b354" aria-hidden="true"><span>10</span></div>
+            <div class="card__body">
+              <h3>Central Coast Brewing — Rotating</h3>
+              <p class="card__meta">Award Shelf &middot; San Luis Obispo, CA</p>
+              <p>Hometown medal-winners, straight down the 101 to our taps.</p>
+              <p class="card__stats"><span>Varies</span><span>Pint</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="dark">
+            <div class="card__pour" style="--pour:#4a2e1e" aria-hidden="true"><span>11</span></div>
+            <div class="card__body">
+              <h3>North Coast — Old Rasputin</h3>
+              <p class="card__meta">Russian Imperial Stout &middot; Fort Bragg, CA</p>
+              <p>Midnight-black, roasty, and warming. For when the fog rolls in.</p>
+              <p class="card__stats"><span>9.0% ABV</span><span>Pour</span></p>
+            </div>
+          </article>
+          <article class="card reveal" data-style="sour">
+            <div class="card__pour" style="--pour:#f5d76e" aria-hidden="true"><span>12</span></div>
+            <div class="card__body">
+              <h3>ACE — Pineapple Cider</h3>
+              <p class="card__meta">Hard Cider &middot; Sonoma County, CA</p>
+              <p>Gluten-free and beach-day sweet. The wildcard handle.</p>
+              <p class="card__stats"><span>5.0% ABV</span><span>Pint</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOTTLES & WINE ============ -->
+    <section class="section bottles" id="bottles">
+      <div class="container">
+        <p class="section__eyebrow reveal">Beyond the Taps</p>
+        <h2 class="section__title reveal">The Bottle Library <span class="scribble">&amp; the wine rack</span></h2>
+        <p class="section__lede reveal">More than a hundred bottles from California and around the world, restocked almost weekly — plus a tight list of Central Coast wines for the non-beer wing of your board.</p>
+
+        <div class="wine-grid">
+          <article class="wine reveal">
+            <div class="wine__band wine__band--gold" aria-hidden="true"></div>
+            <h3>California Craft Shelf</h3>
+            <p class="wine__origin">The home team &middot; 40+ bottles</p>
+            <p>Barrel-aged stouts, wild ales, and limited releases from up and down the state — new arrivals almost every week.</p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--deep" aria-hidden="true"></div>
+            <h3>World Tour Shelf</h3>
+            <p class="wine__origin">Belgium to Bavaria &middot; 60+ bottles</p>
+            <p>Trappist ales, German lagers, English casks-in-a-bottle. Passport not required.</p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--red" aria-hidden="true"></div>
+            <h3>Central Coast Reds</h3>
+            <p class="wine__origin">By the glass &amp; bottle</p>
+            <p>Edna Valley Pinot Noir and Paso Robles Cabernet — the vineyards are practically neighbors.</p>
+          </article>
+          <article class="wine reveal">
+            <div class="wine__band wine__band--white" aria-hidden="true"></div>
+            <h3>Whites &amp; Rosé</h3>
+            <p class="wine__origin">By the glass &amp; bottle</p>
+            <p>Chardonnay, Sauvignon Blanc, and a dry rosé that was made for the patio at 5pm.</p>
+          </article>
+        </div>
+
+        <div class="cellar__cta reveal">
+          <p><span class="scribble scribble--lg">Happy hour daily, 4–6pm</span> — deals on drafts, wine, and drinkin' food.</p>
+          <a class="btn btn--primary" href="#visit">Plan your session</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GRUB ============ -->
+    <section class="section section--sand pairings" id="grub">
+      <div class="container">
+        <p class="section__eyebrow reveal">From the Kitchen</p>
+        <h2 class="section__title reveal">Certified Drinkin' Food</h2>
+        <p class="section__lede reveal">Flatbread pizzas, stacked sandwiches, and salads for balance. Built to share, sized to not.</p>
+        <div class="pair-grid">
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🍕</span>
+            <h3>Flatbread Pizzas</h3>
+            <p>Crisp-edged and blistered — classics plus a rotating special. <em>Pair: whatever IPA is freshest</em></p>
+          </div>
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🥪</span>
+            <h3>Sandwiches</h3>
+            <p>Stacked, toasted, and unapologetic — Central Coast tri-tip included. <em>Pair: 805 or a craft lager</em></p>
+          </div>
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🥗</span>
+            <h3>Salads</h3>
+            <p>Fresh and generous, for the responsible member of your board. <em>Pair: Cali Squeeze</em></p>
+          </div>
+          <div class="pair reveal">
+            <span class="pair__emoji" aria-hidden="true">🍟</span>
+            <h3>Drinkin' Food</h3>
+            <p>The salty, shareable stuff that makes the next round taste better. <em>Pair: anything cold</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALENDAR ============ -->
+    <section class="section section--dark events" id="events">
+      <div class="container">
+        <p class="section__eyebrow reveal">On the Calendar</p>
+        <h2 class="section__title reveal">At the Boardroom</h2>
+        <div class="event-list">
+          <article class="event reveal">
+            <div class="event__date"><span>EVERY</span><strong>DAY</strong></div>
+            <div class="event__body">
+              <h3>Happy Hour, 4–6pm</h3>
+              <p>Deals on drafts, wine by the glass, and drinkin' food. Seven days a week.</p>
+            </div>
+            <span class="event__tag">Happy Hour</span>
+          </article>
+          <article class="event reveal">
+            <div class="event__date"><span>GAME</span><strong>DAYS</strong></div>
+            <div class="event__body">
+              <h3>Catch Every Game</h3>
+              <p>Four large TVs around the pub — football, baseball, and whatever the table demands.</p>
+            </div>
+            <span class="event__tag">Sports</span>
+          </article>
+          <article class="event reveal">
+            <div class="event__date"><span>NEW</span><strong>TAPS</strong></div>
+            <div class="event__body">
+              <h3>Rotating Handle Drops</h3>
+              <p>Taps kick and rotate constantly — follow along to see what just landed.</p>
+            </div>
+            <span class="event__tag">Tap List</span>
+          </article>
+          <article class="event reveal">
+            <div class="event__date"><span>SUN</span><strong>10AM</strong></div>
+            <div class="event__body">
+              <h3>Sunday Sessions</h3>
+              <p>Doors at 10am on Sundays — early games, easy pours, and pier-front people watching.</p>
+            </div>
+            <span class="event__tag">Weekend</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section quotes">
+      <div class="container">
+        <p class="section__eyebrow reveal">Overheard at the Bar</p>
+        <h2 class="section__title reveal">The Locals Have Spoken</h2>
+        <div class="quote-grid">
+          <blockquote class="quote reveal">
+            <p>"The tap list actually rotates — every trip to Pismo starts with checking what's new on the board."</p>
+            <footer>— A regular since the beginning <span aria-hidden="true">★★★★★</span></footer>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>"Best bottle list on the Central Coast, hands down. It's a beer library with a pub attached."</p>
+            <footer>— Craft beer pilgrim <span aria-hidden="true">★★★★★</span></footer>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>"Walked off the beach, caught the game, had a flatbread and two pints I'd never heard of. Perfect afternoon."</p>
+            <footer>— Sandy-footed visitor <span aria-hidden="true">★★★★★</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section section--sand visit" id="visit">
+      <div class="container grid-2">
+        <div>
+          <p class="section__eyebrow reveal">Find Us</p>
+          <h2 class="section__title reveal">At the Foot of the Pier</h2>
+          <address class="visit__info reveal">
+            <p><strong>The Boardroom</strong><br />160 Hinds Ave<br />Pismo Beach, CA 93449</p>
+            <p><a href="tel:+18052956222">(805) 295-6222</a><br /><a href="https://www.boardroompismobeach.com" rel="noopener">boardroompismobeach.com</a></p>
+          </address>
+          <table class="visit__hours reveal">
+            <caption class="visually-hidden">Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Mon–Wed</th><td>2pm – 10pm</td></tr>
+              <tr><th scope="row">Thursday</th><td>12pm – 10pm</td></tr>
+              <tr><th scope="row">Fri–Sat</th><td>12pm – 12am</td></tr>
+              <tr><th scope="row">Sunday</th><td>10am – 10pm</td></tr>
+            </tbody>
+          </table>
+          <p class="visit__note reveal">🌊 Just off the pier entrance &middot; 🚶 Barefoot-distance from the sand &middot; 🍻 Happy hour daily 4–6pm</p>
+        </div>
+        <div class="visit__form-wrap reveal">
+          <h3>Get in touch</h3>
+          <form class="form" id="reserveForm" novalidate>
+            <div class="form__row">
+              <label for="fName">Name</label>
+              <input id="fName" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="form__row">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="form__row form__row--split">
+              <div>
+                <label for="fDate">Date</label>
+                <input id="fDate" name="date" type="date" />
+              </div>
+              <div>
+                <label for="fParty">Party size</label>
+                <select id="fParty" name="party">
+                  <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__row">
+              <label for="fMsg">What's up?</label>
+              <textarea id="fMsg" name="message" rows="3" placeholder="Big group, birthday, private board meeting, tap question…"></textarea>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Send It</button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter">
+      <div class="container newsletter__inner reveal">
+        <div>
+          <h2>The Surf Report</h2>
+          <p>Fresh taps, bottle drops, and game-day plans. One email a week — surf's honor, no spam.</p>
+        </div>
+        <form class="newsletter__form" id="newsForm" novalidate>
+          <label class="visually-hidden" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <button class="btn btn--gold" type="submit">Subscribe</button>
+          <p class="form__status" id="newsStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__brand">The Boardroom</p>
+        <p>Surf pub, craft beer &amp; wine<br />Pismo Beach, California &middot; Est. 2009</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#story">The Pub</a></li>
+          <li><a href="#taps">The Lineup</a></li>
+          <li><a href="#bottles">Bottles &amp; Wine</a></li>
+          <li><a href="#events">Calendar</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Follow Along</h3>
+        <ul class="site-footer__social">
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="Untappd">Untappd</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Find Us</h3>
+        <p>160 Hinds Ave<br />Pismo Beach, CA 93449<br /><a href="tel:+18052956222">(805) 295-6222</a></p>
+      </div>
+    </div>
+    <div class="container site-footer__legal">
+      <p>&copy; <span id="year">2026</span> The Boardroom. Please enjoy responsibly — must be 21+.</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
